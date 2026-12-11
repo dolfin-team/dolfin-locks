@@ -1,0 +1,4 @@
+package <http://acme.com/app>:
+  dolfin_version "1"
+  version "0.1.0"
+  import <http://acme.com/hr> "1.0.0"

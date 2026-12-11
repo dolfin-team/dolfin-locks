@@ -1,0 +1,4 @@
+prefix com.acme.hr.person as hr
+
+concept Boss:
+  sub hr:Employee

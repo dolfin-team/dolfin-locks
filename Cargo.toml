@@ -1,0 +1,19 @@
+[package]
+name = "dolfin-locks"
+version = "0.1.0"
+edition = "2024"
+description = "On-disk import locks (.dolfin/imports/<slug>/): read, match, load. Native only."
+license = "MIT"
+keywords = ["semantic-web", "ontology", "dolfin", "knowledge-graph", "language"]
+categories = ["compilers", "parsing"]
+homepage = "https://www.dolfin.fr"
+repository = "https://github.com/dolfin-team/dolfin-locks"
+readme = "README.md"
+
+[dependencies]
+# GlossaryDoc, import::imported_ontology (`rowl`), artifact_hash (`artifact-hash`).
+# artifact_hash stays in glossary-ir: one impl, splash-meta uses it too.
+glossary-ir = { version = "0.1.0", features = ["rowl", "artifact-hash"] }
+# "fs": rowl::package::load_package_with_imports is cfg(feature = "fs").
+rowl = { version = "0.2.0", default-features = false, features = ["iana-tz", "fs"] }
+serde_json = { version = "1" }
